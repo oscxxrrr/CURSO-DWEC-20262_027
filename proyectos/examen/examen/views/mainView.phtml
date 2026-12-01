@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Concesionario</title>
+</head>
+<body>
+    <h1>Concesionario</h1>
+    <?php
+      if(isset($_SESSION['user']) && $_SESSION['user']->getRol() == 'admin'){
+        echo "<a href=index.php?c=admin&panel> Admin Panel>";
+      }  
+    ?>
+    <?php if (isset($_SESSION['user'])): ?>
+        <p>Bienvenido <?= $_SESSION['user']->getNombre() ?> (Rol: <?= $_SESSION['user']->getRol() ?>)</p> 
+        <a href="index.php?c=user&logout">Salir</a><br><br>
+
+        <?php if ($_SESSION['user']->getRol() == 'admin' || $_SESSION['user']->getRol() == 'trabajador'): ?>
+            <h3>Total coches: </h3>
+            <table>
+                <?php foreach (VehicleRepository::getAll() as $coche): ?>
+                    <tr>
+                        <td><?= $coche->getMarca() ?></td>
+                        <td><?= $coche->getModelo() ?></td>
+                        <td><?= $coche->getAnio() ?></td>
+                        <td><?= $coche->getKm() ?> km</td>
+                        <td><?= $coche->getPrecio() ?> €</td>
+                        <td><?= $coche->getEstado() ?></td>
+                        <td>|<a href="index.php?c=vehicle&delete=<?= $coche->getId() ?>">Eliminar historial</a>|</td>  
+                        <br>
+                    </tr>
+                <?php endforeach; ?>
+            </table>
+
+            <h3>Solicitudes de venta pendientes</h3>
+                <?php foreach (VehicleRepository::getPendientes() as $coche): ?>
+                    <tr>
+                        <td><?= $coche->getMarca() ?></td>
+                        <td><?= $coche->getModelo() ?></td>
+                        <td><?= $coche->getAnio() ?></td>
+                        <td><?= $coche->getKm() ?> km</td>
+                        <td><?= $coche->getPrecio() ?> €</td>
+                        <br>
+                        <td>
+                            <a href="index.php?c=vehicle&aceptar=<?= $coche->getId() ?>">Aceptar</a> | 
+                            <a href="index.php?c=vehicle&rechazar=<?= $coche->getId() ?>">Rechazar</a>
+                        </td>
+                        <br>
+                    </tr>
+                <?php endforeach; ?>
+            </table>
+
+        <?php else: ?>
+            <a href="index.php?c=vehicle&solicitar">Subir mi coche para vender</a><br><br>
+            <h3>Mis coches para la venta:</h3>
+                <?php foreach (VehicleRepository::getByUserId($_SESSION['user']->getId()) as $coche): ?>
+                    <tr>
+                        <?php if($coche->getEstado() != 'cancelado'){?>
+                            <td><?= $coche->getMarca() ?></td>
+                            <td><?= $coche->getModelo() ?></td>
+                            <td><?= $coche->getPrecio() ?> €</td>
+                            <td><?= $coche->getEstado() ?></td>
+                            <td><a href="index.php?c=vehicle&cancelar=<?= $coche->getId() ?>">Cancelar</a></td>  
+                            <td><a href="index.php?c=vehicle&edit=<?= $coche->getId() ?>">Editar</a></td>    
+                            <br>
+                        <?php
+                    }
+                    ?>  
+                    </tr>
+                <?php endforeach; ?>
+            </table>
+
+            <h3>Coches a la venta</h3>
+                <?php foreach (VehicleRepository::getDisponibles() as $coche): ?>
+                    <tr>
+                        <td><?= $coche->getMarca() ?></td>
+                        <td><?= $coche->getModelo() ?></td>
+                        <td><?= $coche->getPrecio() ?> €</td>
+                        <?php if($coche->getPropietarioActualId() == $_SESSION['user']->getId()){
+                            ?>
+                            <td>==> en propiedad</td>
+
+                            <br>
+                            <?php
+                        }else{
+                            ?>
+                            <td><a href="index.php?c=transaccion&Comprar=<?= $coche->getId() ?>">Comprar</a></td>
+                            <br>
+                            <?php
+                        }
+                        ?>
+                    </tr>
+                <?php endforeach; ?>
+            </table>
+        </table>    
+        <?php endif; ?>
+    
+    <?php else: ?>
+        <a href="index.php?login">Entrar</a> | 
+        <a href="index.php?register">Registrate</a><br><br>
+
+        <h3>Coches a la venta</h3>
+            <?php foreach (VehicleRepository::getDisponibles() as $coche): ?>
+                <tr>
+                    <td><?= $coche->getMarca() ?></td>
+                    <td><?= $coche->getModelo() ?></td>
+                    <td><?= $coche->getPrecio() ?> €</td>
+                    <br>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    <?php endif; ?>
+</body>
+</html>

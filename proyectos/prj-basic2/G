@@ -1,0 +1,23 @@
+{
+  "providers": {
+    "jarvis": {
+      "baseUrl": "https://jarvis.ieshlanz.es/v1",
+      "api": "openai-completions",
+      "apiKey": "sk_jarvis_live_qgRHddmnG9u2Ga6kCNGwSZXKap4-WyDN",
+      "models": [
+        {
+          "id": "jarvis-tutor",
+          "name": "Jarvis Tutor",
+          "contextWindow": 40960,
+          "maxTokens": 2048
+        },
+        {
+          "id": "jarvis-coder",
+          "name": "Jarvis Coder",
+          "contextWindow": 40960,
+          "maxTokens": 16384
+        }
+      ]
+    }
+  }
+}

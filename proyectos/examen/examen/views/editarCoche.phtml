@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar coche</title>
+</head>
+<body>
+
+<a href="index.php">volver</a><br>
+    Editar coche:
+    <form action="index.php?c=vehicle&update" method="POST">
+        <input type="hidden" name="id" value="<?php echo $coche->getId(); ?>">
+        <input type="text" name="marca" value="<?php echo $coche->getMarca(); ?>">
+        <input type="text" name="modelo" value="<?php echo $coche->getModelo(); ?>">        
+        <input type="text" name="anio" value="<?php echo $coche->getAnio(); ?>">
+        <input type="text" name="km" value="<?php echo $coche->getKm(); ?> km">
+        <input type="text" name="precio" value="<?php echo $coche->getPrecio(); ?> €">
+        <input type="text" name="itv" value="<?php echo $coche->getUltimaItv(); ?> ">
+        <input type="submit" value="Guardar">   
+
+</form>
+</body>
+</html>
