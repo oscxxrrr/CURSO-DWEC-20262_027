@@ -43,7 +43,7 @@ for (const p of products) {
 
 // [].reduce( ( Acumulador, elemento_q_itera, posicion, array_partida ) =>   , valor_inicial)
 //                totalAcumulador     producto  total sumando lo q pedimos                        valor de inciio
-products.reduce((totalProductValues, product) => totalProductValues + product.price * product.stock, 0)
+products.reduce((totalProductValues, product) => totalProductValues + product.price * product.stock, 0);
 
 
 // para casa el sort() --> ordenar MUTA(cambia el array original)

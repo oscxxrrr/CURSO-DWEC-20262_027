@@ -31,7 +31,7 @@ function Contador({ room, capacity }: ContadorProps) {
           className="rounded-lg bg-red-400 px-4 py-2 hover:bg-red-950 text-white"
           type="button"
           onClick={() => {
-            setPeople(isFull);
+            setPeople(people - 1);
           }}
         >
           Disminuir
