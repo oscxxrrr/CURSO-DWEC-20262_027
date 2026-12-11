@@ -4,10 +4,11 @@ import MovieCard from "./MovieCard";
 type MovieListProps = {
   movies: Movie[];
   onSelect: (id: number) => void;
+  onDelete: (id: number) => void;
 };
 
 // listar o tener un listado de todas las peliculas
-function MovieList({ movies, onSelect }: MovieListProps) {
+function MovieList({ movies, onSelect, onDelete }: MovieListProps) {
   return (
     <section>
       <search>
@@ -23,7 +24,12 @@ function MovieList({ movies, onSelect }: MovieListProps) {
       <p>Numero de peliculas: {movies.length}</p>
       <ul>
         {movies.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} onSelect={onSelect} />
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            onSelect={onSelect}
+            onDelete={onDelete}
+          />
         ))}
       </ul>
     </section>

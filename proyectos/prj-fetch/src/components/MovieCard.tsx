@@ -4,9 +4,10 @@ import type { Movie } from "../types/movie";
 type MovieCardProps = {
   movie: Movie;
   onSelect: (id: number) => void;
+  onDelete: (id: number) => void;
 };
 
-function MovieCard({ movie, onSelect }: MovieCardProps) {
+function MovieCard({ movie, onSelect, onDelete }: MovieCardProps) {
   return (
     <li>
       <button onClick={() => onSelect(movie.id)}>
@@ -24,7 +25,14 @@ function MovieCard({ movie, onSelect }: MovieCardProps) {
       </button>
 
       <div>
-        <button className="">Eliminar</button>
+        <button
+          type="button"
+          onClick={() => onDelete(movie.id)}
+          aria-label={`Eliminar ${movie.title} de la tienda`}
+          className="border-2 bg-red-600 "
+        >
+          Eliminar
+        </button>
       </div>
     </li>
   );

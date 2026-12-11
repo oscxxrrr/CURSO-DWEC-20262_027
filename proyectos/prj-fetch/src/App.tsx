@@ -30,13 +30,21 @@ function App() {
     load();
   }, []);
 
+  function handleDelete(id: number): void {
+    setMovies((moviesPrev) => moviesPrev.filter((m) => m.id !== id));
+  }
+
   return (
     <div>
       <main>
         <h1 className="text-7xl">Cartelera</h1>
         {loading && <MoonLoader color="#f43f5e" />}
         {!loading && !error && (
-          <MovieList movies={movies} onSelect={setSelectedId} />
+          <MovieList
+            movies={movies}
+            onSelect={setSelectedId}
+            onDelete={handleDelete}
+          />
         )}
       </main>
     </div>
