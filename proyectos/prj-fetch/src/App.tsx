@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import type { Movie } from "./types/movie";
 import { getMovies } from "./services/moviesApi";
-import { MoonLoader } from "react-spinners";
+import { ClipLoader } from "react-spinners";
 import MovieList from "./components/MovieList";
+import MovieDetail from "./components/MovieDetail";
 
 function App() {
   // estados basicos
@@ -28,6 +29,8 @@ function App() {
     }
 
     load();
+    // antes de salir del efecto limpiamos la respuesta
+    return () => controller.abort();
   }, []);
 
   function handleDelete(id: number): void {
@@ -37,15 +40,20 @@ function App() {
   return (
     <div>
       <main>
-        <h1 className="text-7xl">Cartelera</h1>
-        {loading && <MoonLoader color="#f43f5e" />}
-        {!loading && !error && (
-          <MovieList
-            movies={movies}
-            onSelect={setSelectedId}
-            onDelete={handleDelete}
-          />
-        )}
+        <h1 className="text-7xl">
+          Cartelera {loading && <ClipLoader color="#f43f5e" />}
+        </h1>
+        {!loading &&
+          !error &&
+          (selectedId === null ? (
+            <MovieList
+              movies={movies}
+              onSelect={setSelectedId}
+              onDelete={handleDelete}
+            />
+          ) : (
+            <MovieDetail id={1084242} onClose={() => setSelectedId(null)} />
+          ))}
       </main>
     </div>
   );

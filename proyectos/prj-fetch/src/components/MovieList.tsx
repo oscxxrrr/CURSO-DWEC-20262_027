@@ -23,7 +23,7 @@ function MovieList({ movies, onSelect, onDelete }: MovieListProps) {
 
       <p>Numero de peliculas: {movies.length}</p>
       <ul>
-        {movies.map((movie) => (
+        {movies.slice(0, 2).map((movie) => (
           <MovieCard
             key={movie.id}
             movie={movie}
