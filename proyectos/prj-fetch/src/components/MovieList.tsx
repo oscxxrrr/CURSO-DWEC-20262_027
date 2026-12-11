@@ -1,34 +1,32 @@
-import { useEffect, useState } from "react";
 import type { Movie } from "../types/movie";
-import { getMovies } from "../services/moviesApi";
+import MovieCard from "./MovieCard";
+
+type MovieListProps = {
+  movies: Movie[];
+  onSelect: (id: number) => void;
+};
 
 // listar o tener un listado de todas las peliculas
-function MovieList() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-
-  // hook cuando cargo mi componente:
-  useEffect(() => {
-    // lo q ponga aqui es lo q quiero hacer cuando cargue el componente segun las dependencias []
-    // tenemos 3 opciones:
-    // 1. No poner nada despues de la coma ( sin dependencias ) ==>  se ejecuta siempre que se carga el componente y con cualquier cambio en el estado
-    // 2. Poner array de dependencias vacio --> ,[] ==> se ejecuta solo 1 vez... al cargar el componente por primera vez
-    // 3. Poner array de dependencias con valores separados por comas --> ,[a ,b ,c ,d] ==> se ejecuta al cargar el componente y cada vez que una dependencia
-    // cambie (variables)
-
-    getMovies().then((data) => setMovies(data));
-  }, []);
-
+function MovieList({ movies, onSelect }: MovieListProps) {
   return (
-    <div>
-      <p>{movies.length}</p>
-      {movies.map((movie) => return (
-        <div>
-          <p>{movie.id}</p>
-          <p>{movie.title}</p>
-        </div>
-      )
+    <section>
+      <search>
+        <form>
+          <div>
+            <label>Buscar por titulo</label>
+            <input id="q" name="q" type="search" />
+          </div>
+          <button type="submit">Buscar</button>
+        </form>
+      </search>
 
-    </div>
+      <p>Numero de peliculas: {movies.length}</p>
+      <ul>
+        {movies.map((movie) => (
+          <MovieCard key={movie.id} movie={movie} onSelect={onSelect} />
+        ))}
+      </ul>
+    </section>
   );
 }
 
