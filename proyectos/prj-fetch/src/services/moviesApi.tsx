@@ -8,16 +8,11 @@ export const API_URL = "http://192.168.50.119:1492";
 // para hacer asincrona una funcion usamos la palabra async
 export async function getMovies(
   signal: AbortSignal,
-): Promise<Movie[] | string> {
-  try {
-    const response = await fetch(`${API_URL}/api/movies`, { signal });
-    if (!response.ok) throw new Error(`Error: ${response.status}`);
-    const data: MoviesResponse = await response.json();
-    return data.results;
-  } catch (error) {
-    console.error(`Error al realizar la peticion ${error}`);
-    return "Error";
-  }
+): Promise<Movie[]> {
+  const response = await fetch(`${API_URL}/api/movies`, { signal });
+  if (!response.ok) throw new Error(`Error: ${response.status}`);
+  const data: MoviesResponse = await response.json();
+  return data.results;
 }
 
 // export function getMoviesThen(): Promise<Movie[] | string> {
