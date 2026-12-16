@@ -6,9 +6,7 @@ export const API_URL = "http://192.168.50.119:1492";
 // funcion que se traiga la data... Esa funcion es asincrona
 
 // para hacer asincrona una funcion usamos la palabra async
-export async function getMovies(
-  signal: AbortSignal,
-): Promise<Movie[]> {
+export async function getMovies(signal: AbortSignal): Promise<Movie[]> {
   const response = await fetch(`${API_URL}/api/movies`, { signal });
   if (!response.ok) throw new Error(`Error: ${response.status}`);
   const data: MoviesResponse = await response.json();
