@@ -4,7 +4,7 @@ import RecetasCard from "./RecetasCard";
 type RecetasListProps = {
   recetas: Receta[];
   onSelect: (id: number) => void;
-  onDelete: (id: Number) => void;
+  onDelete: (id: number) => void;
   query: string;
   onSearch: (query: string) => void;
 };
